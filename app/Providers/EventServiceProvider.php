@@ -19,22 +19,13 @@ class EventServiceProvider extends ServiceProvider
      * @var array<class-string, array<int, class-string>>
      */
 
-    protected $listen = [
-        Registered::class => [
-            SendEmailVerificationNotification::class,
-        ],
-    ];
-
-    protected $observers = [
-       Travel::class => [TravelObserver::class]
-    ];
 
     /**
      * Bootstrap any application services.
      */
     public function boot(): void
     {
-         Travel::observe(TravelObserver::class);
+        //
     }
     
     public function ShouldDiscoverEvents(): bool
