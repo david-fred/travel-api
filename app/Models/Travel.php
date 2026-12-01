@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Override;
 
 class Travel extends Model
 {
@@ -43,6 +44,11 @@ class Travel extends Model
             get: fn ($value, $attributes) => $attributes['number_of_days'] - 1,
         );
     }
-
+   
+    #[Override]
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
 
 }

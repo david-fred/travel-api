@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\TourController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\TravelController;
@@ -11,3 +12,4 @@ Route::get('/user', function (Request $request) {
 
 
 Route::get('travels', [TravelController::class, 'index']); 
+Route::get('travels/{travel}/tours', [TourController::class, 'index']); 
