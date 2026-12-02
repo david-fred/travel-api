@@ -13,19 +13,19 @@ class TourController extends Controller
     {
 
         $tours = $travel->tours()
-            ->when($request->priceFrom, function ($query) use ($request) {
+            ->when($request->priceFrom, function ($query) use ($request): void {
                 $query->where('price', '>=', $request->priceFrom * 100);
             })
-            ->when($request->priceTo, function ($query) use ($request) {
+            ->when($request->priceTo, function ($query) use ($request): void {
                 $query->where('price', '<=', $request->priceTo * 100);
             })
-            ->when($request->dateFrom, function ($query) use ($request) {
+            ->when($request->dateFrom, function ($query) use ($request): void {
                 $query->where('starting_date', '>=', $request->dateFrom);
             })
-            ->when($request->dateTo, function ($query) use ($request) {
+            ->when($request->dateTo, function ($query) use ($request): void {
                 $query->where('starting_date', '<=', $request->dateTo);
             })
-            ->when($request->sortBy, function ($query) use ($request) {
+            ->when($request->sortBy, function ($query) use ($request): void {
                 if (! in_array($request->sortOrder, ['asc', 'desc'])) {
                     return;
                 }

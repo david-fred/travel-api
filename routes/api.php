@@ -14,8 +14,8 @@ Route::get('/user', function (Request $request) {
 Route::get('travels', [TravelController::class, 'index']);
 Route::get('travels/{travel}/tours', [TourController::class, 'index']);
 
-Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function () {
-    Route::middleware('role:admin')->group(function () {
+Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function (): void {
+    Route::middleware('role:admin')->group(function (): void {
         Route::post('travels', [Admin\TravelController::class, 'store']);
         Route::post('travels/{travel}/tours', [Admin\TourController::class, 'store']);
     });
