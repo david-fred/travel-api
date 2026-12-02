@@ -10,7 +10,7 @@ use function Illuminate\Support\now;
 /**
  * @extends Factory<Tour>
  */
-class tourFactory extends Factory
+class TourFactory extends Factory
 {
     /**
      * Define the model's default state.

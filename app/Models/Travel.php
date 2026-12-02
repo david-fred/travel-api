@@ -12,7 +12,7 @@ use Override;
 
 class Travel extends Model
 {
-    use HasFactory, Sluggable, HasUuids;
+    use HasFactory, HasUuids, Sluggable;
 
     protected $table = 'travels';
 
@@ -33,8 +33,8 @@ class Travel extends Model
     {
         return [
             'slug' => [
-                'source' => 'name'
-            ]
+                'source' => 'name',
+            ],
         ];
     }
 
@@ -44,11 +44,10 @@ class Travel extends Model
             get: fn ($value, $attributes) => $attributes['number_of_days'] - 1,
         );
     }
-   
+
     #[Override]
     public function getRouteKeyName()
     {
         return 'slug';
     }
-
 }
